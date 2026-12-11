@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nihongo Talk – Japanese speaking practice</title>
+<meta name="apple-mobile-web-app-capable" content="no">
+<meta name="theme-color" content="#d9482b">
+<style>
+:root{--bg:#faf6ef;--card:#fff;--ink:#1f2430;--mut:#6b7280;--acc:#d9482b;--acc2:#fde8e2;--line:#e8e1d4;--me:#1f2430;--meink:#fff;--ok:#2f7d4f;
+--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
+@media(prefers-color-scheme:dark){:root{--bg:#15171c;--card:#1f232b;--ink:#eceae4;--mut:#9aa1ad;--acc:#ff7a5c;--acc2:#3a2520;--line:#2c313b;--me:#ff7a5c;--meink:#1a0f0c;--ok:#6ccf94}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif}
+#app{height:100dvh;display:flex;flex-direction:column;padding-top:var(--sat);max-width:720px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:20px;letter-spacing:.5px}.brand span{color:var(--acc);margin-left:4px}
+.hbtns{display:flex;gap:6px}
+button{font:inherit;color:inherit;cursor:pointer}
+.ib{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px 12px;font-size:15px}
+.view{flex:1;min-height:0;overflow:auto;padding:16px;padding-bottom:calc(16px + var(--sab))}
+.hidden{display:none!important}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--mut);margin:22px 0 8px}
+h2:first-child{margin-top:0}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;text-align:left;line-height:1.25}
+.chip small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.chip.on{border-color:var(--acc);background:var(--acc2)}
+.grow{flex:1 1 140px}
+input[type=text],textarea{width:100%;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{min-height:110px;resize:vertical}
+.primary{width:100%;border:0;background:var(--acc);color:#fff;border-radius:16px;padding:15px;font-weight:700;font-size:17px;margin-top:22px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mut{color:var(--mut);font-size:13px}
+.tip{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-top:18px;font-size:13px;color:var(--mut)}
+/* chat */
+#chat{display:flex;flex-direction:column;padding:0}
+#bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px;border-bottom:1px solid var(--line);font-size:14px}
+#bar b{display:block}
+#log{flex:1;min-height:0;overflow:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;display:flex;flex-direction:column;gap:4px}
+.msg.ai{align-self:flex-start}.msg.me{align-self:flex-end;align-items:flex-end}
+.bub{padding:10px 14px;border-radius:18px;font-size:18px;line-height:1.45;word-break:break-word}
+.ai .bub{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px;cursor:pointer}
+.me .bub{background:var(--me);color:var(--meink);border-bottom-right-radius:6px}
+.sub{font-size:13px;color:var(--mut);padding:0 6px}
+.fix{font-size:13px;padding:7px 10px;border-radius:12px;background:var(--acc2);border-left:3px solid var(--acc)}
+.fix.good{background:transparent;border-left-color:var(--ok);color:var(--ok);padding:0 6px}
+.kn{font-size:13px;padding:7px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.sys{align-self:center;text-align:center;font-size:13px;color:var(--mut);max-width:92%}
+.dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--mut);animation:b 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{opacity:.25}30%{opacity:1}}
+#hints{display:flex;gap:8px;overflow-x:auto;padding:6px 14px}
+#hints button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px}
+#comp{display:flex;align-items:center;gap:8px;padding:8px 12px calc(10px + var(--sab));border-top:1px solid var(--line)}
+#txt{flex:1;border-radius:22px;padding:11px 14px}
+#mic{flex:none;width:64px;height:64px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:28px;box-shadow:0 4px 14px rgba(217,72,43,.35)}
+#mic.live{animation:p 1.1s infinite;background:#c0152f}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(192,21,47,.5)}100%{box-shadow:0 0 0 18px rgba(192,21,47,0)}}
+#send{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:18px}
+/* sheets */
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.panel{background:var(--bg);width:100%;max-width:720px;max-height:88dvh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + var(--sab))}
+.panel h3{margin:0 0 4px;font-size:20px}
+.item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.item .n{flex:1;min-width:0}.item .n div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sm{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px;font-size:14px}
+input[type=range]{width:140px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}
+.rc .a{font-size:13px;color:var(--mut)}.rc .x{text-decoration:line-through;text-decoration-color:var(--acc);font-size:16px}
+.rc .b{font-size:17px;color:var(--ok);font-weight:600;cursor:pointer}.rc .w{font-size:13px;margin-top:3px}
+.tag{display:inline-block;font-size:11px;background:var(--acc2);color:var(--acc);border-radius:8px;padding:1px 7px;margin-bottom:3px}
+.sc{display:flex;gap:6px;margin:8px 0}.sc div{flex:1;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 2px;font-size:12px;color:var(--mut)}
+.sc b{display:block;font-size:20px;color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="app">
+ <header>
+  <div class="brand">日本語<span>Talk</span></div>
+  <div class="hbtns"><button class="ib" id="bKb">📚 Knowledge</button><button class="ib" id="bSet">⚙</button></div>
+ </header>
+
+ <main id="setup" class="view">
+  <h2>Mode</h2>
+  <div class="seg" id="sMode">
+   <button class="chip grow" data-v="free">💬 自由会話<small>Free conversation</small></button>
+   <button class="chip grow" data-v="desk">🎧 サービスデスク<small>Service desk role play</small></button>
+  </div>
+  <div id="deskOpts">
+   <h2>Scenario</h2>
+   <div class="seg" id="sScen"></div>
+   <input type="text" id="custom" placeholder="Or describe your own scene (e.g. 病院の受付)" style="margin-top:8px">
+   <h2>Your role</h2>
+   <div class="seg" id="sRole">
+    <button class="chip grow" data-v="staff">🙇 I'm the staff<small>AI is the customer — practise keigo</small></button>
+    <button class="chip grow" data-v="customer">🙋 I'm the customer<small>AI is the staff</small></button>
+   </div>
+  </div>
+  <h2>Your level</h2>
+  <div class="seg" id="sLevel">
+   <button class="chip grow" data-v="n5">Beginner<small>N5–N4</small></button>
+   <button class="chip grow" data-v="n3">Intermediate<small>N3–N2</small></button>
+   <button class="chip grow" data-v="n1">Advanced<small>N1</small></button>
+  </div>
+  <h2>Knowledge</h2>
+  <div class="row" style="border:0"><div><div id="kbInfo">No knowledge added</div><div class="mut">Notes, FAQs, manuals — the AI will talk based on them.</div></div>
+   <button class="sm" id="kbToggle">Use</button></div>
+  <button class="primary" id="go">Start talking ▶</button>
+  <div class="tip" id="tip"></div>
+ </main>
+
+ <main id="chat" class="view hidden">
+  <div id="bar"><div><b id="barT"></b><span class="mut" id="barS"></span></div><span style="display:flex;gap:6px"><button class="sm" id="rev">📝 Review</button><button class="sm" id="end">← Setup</button></span></div>
+  <div id="log"></div>
+  <div id="hints"></div>
+  <div id="vhint" class="tip hidden" style="margin:0 12px 6px;padding:8px 12px">🎤 Voice mode: tap the <b>microphone key on your phone keyboard</b> and speak Japanese. It sends automatically when you pause. Tap ■ to stop.</div>
+  <div id="comp">
+   <input type="text" id="txt" placeholder="Tap 🎤 and speak, or type…" autocomplete="off" enterkeyhint="send" lang="ja">
+   <button id="send" title="Send">➤</button>
+   <button id="mic" title="Speak">🎤</button>
+  </div>
+ </main>
+
+ <div class="sheet hidden" id="shKb"><div class="panel">
+  <h3>📚 Knowledge</h3><div class="mut">Paste text or load a .txt / .md / .csv / .json file. Any language. Stays on this device.</div>
+  <div id="kbList" style="margin:10px 0"></div>
+  <input type="text" id="kbName" placeholder="Title (e.g. Hotel rules)" style="margin-bottom:8px">
+  <textarea id="kbText" placeholder="Paste your knowledge here…"></textarea>
+  <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+   <button class="sm" id="kbAdd">＋ Add</button>
+   <label class="sm">📄 Load file<input type="file" id="kbFile" accept=".txt,.md,.csv,.json,text/*" multiple hidden></label>
+   <button class="sm" id="kbEx">Example</button>
+   <button class="sm" id="kbClose" style="margin-left:auto">Done</button>
+  </div>
+  <div class="mut" id="kbCount" style="margin-top:8px"></div>
+ </div></div>
+
+ <div class="sheet hidden" id="shRev"><div class="panel">
+  <h3>📝 Feedback</h3><div class="mut" id="revSub"></div>
+  <div id="revBody" style="margin-top:10px"></div>
+  <button class="primary" id="revClose" style="margin-top:16px">Back</button>
+ </div></div>
+
+ <div class="sheet hidden" id="shSet"><div class="panel">
+  <h3>⚙ Settings</h3>
+  <div class="row" style="display:block"><div>Anthropic API key</div><input type="password" id="key" placeholder="sk-ant-…" autocomplete="off" style="margin:6px 0 4px"><div class="mut">Stored only in this browser on this phone. Create one at console.anthropic.com and set a low monthly spend limit.</div></div>
+  <div class="row"><span>AI model</span><select id="model" class="sm"><option value="claude-sonnet-5-5">Sonnet 5.5 (best)</option><option value="claude-haiku-5-5">Haiku 5.5 (faster, cheaper)</option></select></div>
+  <div class="row"><span>Explain in</span><span class="seg" id="sLang"><button class="sm" data-v="English">English</button><button class="sm" data-v="Indonesian">Bahasa</button></span></div>
+  <div class="row"><span>Voice speed</span><input type="range" id="rate" min="0.7" max="1.3" step="0.05"></div>
+  <div class="row"><span>Speak replies automatically</span><input type="checkbox" id="oAuto"></div>
+  <div class="row"><span>Send when I stop talking</span><input type="checkbox" id="oSend"></div>
+  <div class="row"><span>Show reading (ひらがな)</span><input type="checkbox" id="oRead"></div>
+  <div class="row"><span>Show translation</span><input type="checkbox" id="oTr"></div>
+  <button class="primary" id="setClose" style="margin-top:16px">Done</button>
+ </div></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const SCEN=[
+ ['hotel','🏨 ホテルのフロント','Hotel front desk','hotel front desk (check-in/out, room problems, facilities)'],
+ ['it','💻 社内ITヘルプデスク','IT help desk','internal company IT help desk (PC, password, network trouble)'],
+ ['shop','🛍 店のカスタマーサービス','Store customer service','electronics store customer service counter (returns, refunds, warranty, complaints)'],
+ ['call','📞 コールセンター','Call center','telephone call center of an internet / mobile phone provider'],
+ ['air','✈ 空港カウンター','Airport counter','airline check-in counter at an airport (baggage, delays, seat changes)'],
+ ['bank','🏦 銀行の窓口','Bank counter','bank counter (accounts, cards, transfers)']
+];
+const LEVEL={n5:'beginner (JLPT N5–N4): very short sentences, basic vocabulary, polite です/ます form, avoid rare kanji',
+ n3:'intermediate (JLPT N3–N2): natural everyday sentences, some idioms, moderate vocabulary',
+ n1:'advanced (JLPT N1): native-like natural speech, rich vocabulary, nuance, full keigo where appropriate'};
+const EXAMPLE_KB={name:'Sakura Hotel info (example)',text:`さくらホテル 館内案内
+チェックイン: 15:00〜 / チェックアウト: 11:00まで
+朝食: 6:30〜9:30、1階レストラン、1,500円(宿泊者のみ)
+Wi-Fi: 無料。パスワードはお部屋のカードに記載。
+大浴場: 6階、 15:00〜24:00 と 5:00〜9:00。タオルは無料。
+荷物預かり: チェックイン前、チェックアウト後も無料でお預かり。
+駐車場: 1泊1,000円、要予約。
+キャンセル: 宿泊日の3日前まで無料。2日前から50%、当日は100%。
+最寄り駅: 桜町駅から徒歩5分。`};
+let cfg=Object.assign({mode:'free',scen:'hotel',custom:'',role:'staff',level:'n5',lang:'English',key:'',model:'claude-sonnet-5-5',useKb:true,rate:0.9,auto:true,send:true,read:true,tr:true},ls('nt_cfg',{}));
+let kb=ls('nt_kb',[]);
+let msgs=[],busy=false,hints=[],started=false;
+function ls(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(){try{localStorage.setItem('nt_cfg',JSON.stringify(cfg));localStorage.setItem('nt_kb',JSON.stringify(kb))}catch(e){}}
+function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+
+/* ---------- capabilities ---------- */
+let dict=null,dictDenied=false;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const inp=$('#txt');let base='',listening=false,rec=null;
+function initTip(){const t=$('#tip');let s='';
+ if(!cfg.key)s+='⚠ Add your Anthropic API key in ⚙ first. ';
+ if(!SR)s+='🎤 This browser has no built-in speech recognition (use Chrome on Android or Safari on iPhone). You can still use your keyboard’s microphone key. ';
+ else s+='Tap 🎤, speak Japanese, and it sends when you stop. Open in the normal browser (not a home-screen shortcut) so the mic works. ';
+ t.textContent=s}
+
+/* ---------- speech out ---------- */
+let synthVoices=[];
+function loadVoices(){try{synthVoices=speechSynthesis.getVoices()}catch(e){}}
+try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}}
+async function speak(text){
+ if(!text)return;stopSpeak();
+ try{const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=cfg.rate;
+  const v=synthVoices.find(v=>/^ja/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- speech in ---------- */
+function micState(on){listening=on;const m=$('#mic');m.classList.toggle('live',on);m.textContent=on?'■':'🎤'}
+function finishVoice(){inp.value=base;if(cfg.send&&base.trim()){send()}}
+let kbMode=false,idleT=null,srBlocked=false;
+function setKb(on){kbMode=on;const m=$('#mic');m.classList.toggle('live',on);m.textContent=on?'■':'🎤';$('#vhint').classList.toggle('hidden',!on);clearTimeout(idleT);if(on)inp.focus()}
+inp.addEventListener('input',()=>{if(!kbMode)return;clearTimeout(idleT);if(cfg.send&&inp.value.trim().length>=2)idleT=setTimeout(()=>{if(kbMode&&inp.value.trim())send()},2200)});
+$('#mic').onclick=()=>{
+ if(listening){if(dict&&!rec)dict.stop().catch(()=>{});else if(rec)rec.stop();return}
+ if(kbMode){setKb(false);return}
+ stopSpeak();base=inp.value.trim();
+ if(srBlocked||(!dict&&!SR)){setKb(true);return}
+ if(dict&&!dictDenied){
+  dict.start().catch(e=>{if(e&&e.code==='not_granted')dictDenied=true;if(!(e&&e.code==='dismissed'))startSR()});
+  return}
+ startSR()};
+function startSR(){
+ if(!SR){setKb(true);return}
+ try{rec=new SR();rec.lang='ja-JP';rec.interimResults=true;rec.continuous=false;
+  rec.onresult=ev=>{let f='',p='';for(let i=0;i<ev.results.length;i++){const r=ev.results[i];(r.isFinal?f+=r[0].transcript:p+=r[0].transcript)}
+   if(f)base=(base+' '+f).trim();inp.value=(base+' '+p).trim()};
+  rec.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed')srBlocked=true};
+  rec.onend=()=>{rec=null;micState(false);if(srBlocked){setKb(true)}else finishVoice()};
+  rec.start();micState(true)}catch(e){rec=null;micState(false);srBlocked=true;setKb(true)}}
+
+/* ---------- setup UI ---------- */
+function seg(id,key,after){const box=$(id);box.querySelectorAll('[data-v]').forEach(b=>{b.onclick=()=>{cfg[key]=b.dataset.v;save();paint();after&&after()}})}
+function paint(){
+ document.querySelectorAll('#sMode [data-v],#sRole [data-v],#sLevel [data-v],#sLang [data-v]').forEach(b=>{
+  const k=b.parentElement.id==='sMode'?'mode':b.parentElement.id==='sRole'?'role':b.parentElement.id==='sLevel'?'level':'lang';
+  b.classList.toggle('on',cfg[k]===b.dataset.v)});
+ $('#sScen').querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.v===cfg.scen&&!cfg.custom.trim()));
+ $('#deskOpts').classList.toggle('hidden',cfg.mode!=='desk');
+ const on=kb.filter(k=>k.on).length;
+ $('#kbInfo').textContent=kb.length?`${on} of ${kb.length} items active`:'No knowledge added';
+ $('#kbToggle').textContent=cfg.useKb?'Using ✓':'Not using';
+ $('#kbToggle').classList.toggle('on',cfg.useKb);
+ $('#rate').value=cfg.rate;$('#oAuto').checked=cfg.auto;$('#oSend').checked=cfg.send;$('#oRead').checked=cfg.read;$('#oTr').checked=cfg.tr}
+SCEN.forEach(s=>{const b=el('button','chip grow');b.dataset.v=s[0];b.append(s[1]);const sm=el('small','',s[2]);b.append(sm);
+ b.onclick=()=>{cfg.scen=s[0];cfg.custom='';$('#custom').value='';save();paint()};$('#sScen').append(b)});
+$('#custom').value=cfg.custom;$('#custom').oninput=e=>{cfg.custom=e.target.value;save();paint()};
+seg('#sMode','mode');seg('#sRole','role');seg('#sLevel','level');seg('#sLang','lang');
+$('#kbToggle').onclick=()=>{cfg.useKb=!cfg.useKb;save();paint()};
+$('#key').value=cfg.key;$('#key').oninput=e=>{cfg.key=e.target.value.trim();save();initTip()};
+$('#model').value=cfg.model;$('#model').onchange=e=>{cfg.model=e.target.value;save()};
+$('#rate').oninput=e=>{cfg.rate=+e.target.value;save()};
+[['oAuto','auto'],['oSend','send'],['oRead','read'],['oTr','tr']].forEach(([i,k])=>$('#'+i).onchange=e=>{cfg[k]=e.target.checked;save();if(started)renderLog()});
+$('#bSet').onclick=()=>$('#shSet').classList.remove('hidden');
+$('#setClose').onclick=()=>$('#shSet').classList.add('hidden');
+$('#bKb').onclick=()=>{renderKb();$('#shKb').classList.remove('hidden')};
+$('#kbClose').onclick=()=>{$('#shKb').classList.add('hidden');paint()};
+
+/* ---------- knowledge ---------- */
+const KB_MAX=14000;
+function renderKb(){const L=$('#kbList');L.textContent='';
+ if(!kb.length)L.append(el('div','mut','Nothing yet. Add notes below, or tap Example.'));
+ kb.forEach((k,i)=>{const r=el('div','item');const c=el('input');c.type='checkbox';c.checked=k.on;c.onchange=()=>{k.on=c.checked;save();renderKb()};
+  const n=el('div','n');n.append(el('div','',k.name));n.append(el('div','mut',k.text.length+' characters'));
+  const d=el('button','sm','🗑');d.onclick=()=>{kb.splice(i,1);save();renderKb()};r.append(c,n,d);L.append(r)});
+ const tot=kb.filter(k=>k.on).reduce((a,k)=>a+k.text.length,0);
+ $('#kbCount').textContent=`Active: ${tot.toLocaleString()} characters`+(tot>KB_MAX?` — only the first ${KB_MAX.toLocaleString()} are used`:'')}
+function addKb(name,text){text=text.trim();if(!text)return;kb.push({id:Date.now()+Math.random(),name:name.trim()||'Untitled',text,on:true});cfg.useKb=true;save();renderKb()}
+$('#kbAdd').onclick=()=>{addKb($('#kbName').value,$('#kbText').value);$('#kbName').value='';$('#kbText').value=''};
+$('#kbEx').onclick=()=>addKb(EXAMPLE_KB.name,EXAMPLE_KB.text);
+$('#kbFile').onchange=async e=>{for(const f of e.target.files){try{addKb(f.name,await f.text())}catch(x){}}e.target.value=''};
+function kbText(){if(!cfg.useKb)return'';let s='';for(const k of kb.filter(k=>k.on)){s+=`### ${k.name}\n${k.text}\n\n`}return s.slice(0,KB_MAX)}
+
+/* ---------- chat ---------- */
+function sceneInfo(){
+ if(cfg.mode==='free')return{title:'自由会話',sub:'Free conversation'};
+ const c=cfg.custom.trim();const s=SCEN.find(x=>x[0]===cfg.scen);
+ return{title:c||s[1],sub:cfg.role==='staff'?'You are the staff':'You are the customer',desc:c||s[3]}}
+function note(t){msgs.push({r:'sys',t});renderLog()}
+function renderLog(){const L=$('#log');L.textContent='';
+ msgs.forEach(m=>{
+  if(m.r==='sys'){L.append(el('div','sys',m.t));return}
+  const w=el('div','msg '+(m.r==='ai'?'ai':'me'));
+  if(m.r==='ai'){const b=el('div','bub',m.t);b.title='Tap to hear again';b.onclick=()=>speak(m.t);w.append(b);
+   if(cfg.read&&m.read)w.append(el('div','sub',m.read));
+   if(cfg.tr&&m.tr)w.append(el('div','sub',m.tr));
+   if(m.kn)w.append(el('div','kn','📚 '+m.kn))}
+  else{w.append(el('div','bub',m.t));
+   if(m.fix)w.append(el('div','fix','✏ '+m.fix+(m.fixNote?'\n'+m.fixNote:'')));
+   else if(m.ok)w.append(el('div','fix good','✓ '+(m.fixNote||'Natural!')));
+   if(m.fix||m.ok)w.lastChild.style.whiteSpace='pre-wrap'}
+  L.append(w)});
+ if(busy){const w=el('div','msg ai');const b=el('div','bub dots');b.innerHTML='<span></span><span></span><span></span>';w.append(b);L.append(w)}
+ L.scrollTop=L.scrollHeight;
+ const H=$('#hints');H.textContent='';hints.forEach(h=>{const b=el('button','',h);b.onclick=()=>{inp.value=h;inp.focus()};H.append(b)})}
+
+$('#go').onclick=()=>{started=true;msgs=[];hints=[];const s=sceneInfo();$('#barT').textContent=s.title;$('#barS').textContent=' · '+s.sub;
+ $('#setup').classList.add('hidden');$('#chat').classList.remove('hidden');renderLog();turn(true)};
+$('#end').onclick=()=>{setKb(false);stopSpeak();if(listening&&dict)dict.stop().catch(()=>{});started=false;$('#chat').classList.add('hidden');$('#setup').classList.remove('hidden')};
+$('#send').onclick=send;
+$('#revClose').onclick=()=>$('#shRev').classList.add('hidden');
+$('#rev').onclick=async()=>{
+ const mine=msgs.filter(m=>m.r==='me').length;
+ if(mine<2){note('Say at least two lines first, then tap Review.');return}
+ if(!cfg.key){$('#shSet').classList.remove('hidden');return}
+ stopSpeak();const B=$('#revBody');B.textContent='Analysing your conversation…';$('#revSub').textContent='';$('#shRev').classList.remove('hidden');
+ try{renderReview(await callAI(reviewPrompt()))}catch(e){const c=e&&e.code;B.textContent=c===401?'API key rejected — check ⚙ Settings.':c===429?'Rate limit or no credit.':'Could not create the review ('+(e&&e.message||c||'error')+'). Close and try again.'}};
+function reviewPrompt(){
+ const s=sceneInfo(),k=kbText();
+ const tr=msgs.filter(m=>m.r!=='sys').slice(-60).map(m=>(m.r==='ai'?'PARTNER: ':'LEARNER: ')+m.t).join('\n');
+ const where=cfg.mode==='desk'?`service-desk role play (${s.desc}); the learner was the ${cfg.role==='staff'?'STAFF member':'CUSTOMER'}`:'free conversation';
+ return `You are a strict but kind Japanese teacher. Review the LEARNER's lines in the conversation below (speech-to-text, so ignore punctuation and tiny recognition slips). Context: ${where}. Level: ${LEVEL[cfg.level]}.
+${cfg.mode==='desk'&&cfg.role==='staff'?'Pay special attention to honorific/service language (敬語): 尊敬語 for the customer\'s actions, 謙譲語 for the staff\'s own actions, 丁寧語, クッション言葉 (恐れ入りますが, 申し訳ございません), and avoid casual forms, 〜になります/バイト敬語 and double keigo (二重敬語).':'Also point out any place where politeness level or keigo was wrong or too casual for the situation.'}
+${k?'KNOWLEDGE BASE (ground truth):\n"""\n'+k+'\n"""\nAlso list factual answers by the learner that contradicted or missed this knowledge in "knowledge".\n':''}
+Quote the learner's real words in "said". Only list real problems (max 6 per list). Write explanations in ${cfg.lang}; Japanese stays Japanese.
+
+CONVERSATION:
+${tr}
+
+Return ONLY JSON:
+{"summary":"2–3 sentence overall assessment","scores":{"keigo":1-5,"grammar":1-5,"vocabulary":1-5,"naturalness":1-5},"keigo":[{"said":"","better":"","type":"尊敬語|謙譲語|丁寧語|クッション言葉|too casual|二重敬語","why":""}],"words":[{"said":"","better":"","why":""}],"grammar":[{"said":"","better":"","why":""}],"good":["things done well"],"knowledge":["fact problems, if any"],"phrases":[{"ja":"useful phrase to memorise","reading":"hiragana","meaning":""}],"next":"the single most important thing to practise next time"}`}
+function renderReview(r){
+ const B=$('#revBody');B.textContent='';$('#revSub').textContent=sceneInfo().title;
+ const add=(t,c)=>{const h=el('h2','',t);h.style.margin='16px 0 4px';B.append(h);return c};
+ if(r.summary)B.append(el('div','',String(r.summary)));
+ const sc=r.scores||{};const row=el('div','sc');
+ [['keigo','敬語'],['grammar','Grammar'],['vocabulary','Words'],['naturalness','Natural']].forEach(([k,l])=>{const d=el('div','');d.append(el('b','',(sc[k]||'–')+'/5'));d.append(l);row.append(d)});B.append(row);
+ const list=(title,arr,withType)=>{if(!Array.isArray(arr)||!arr.length)return;add(title);
+  arr.forEach(i=>{const c=el('div','rc');if(withType&&i.type)c.append(el('span','tag',String(i.type)),el('br'));
+   c.append(el('div','x',String(i.said||'')));const b=el('div','b','→ '+String(i.better||''));b.onclick=()=>speak(String(i.better||''));c.append(b);
+   if(i.why)c.append(el('div','w',String(i.why)));B.append(c)})};
+ list('Honorific / polite language (敬語)',r.keigo,true);
+ list('Better word choice',r.words);
+ list('Grammar',r.grammar);
+ if(Array.isArray(r.knowledge)&&r.knowledge.length){add('Knowledge check');r.knowledge.forEach(t=>B.append(el('div','rc',String(t))))}
+ if(Array.isArray(r.good)&&r.good.length){add('Done well');r.good.forEach(t=>B.append(el('div','rc','✓ '+String(t))))}
+ if(Array.isArray(r.phrases)&&r.phrases.length){add('Phrases to memorise (tap to hear)');r.phrases.forEach(p=>{const c=el('div','rc');const b=el('div','b',String(p.ja||''));b.onclick=()=>speak(String(p.ja||''));c.append(b);if(p.reading)c.append(el('div','a',String(p.reading)));if(p.meaning)c.append(el('div','w',String(p.meaning)));B.append(c)})}
+ if(r.next){add('Focus next time');B.append(el('div','rc','🎯 '+String(r.next)))}}
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();send()}});
+
+function send(){const t=inp.value.trim();if(!t||busy)return;
+ if(listening){if(rec)rec.stop();else if(dict)dict.stop().catch(()=>{})}
+ inp.value='';base='';msgs.push({r:'me',t});hints=[];renderLog();turn(false)}
+
+function buildPrompt(first){
+ const s=sceneInfo(),k=kbText();
+ let scene;
+ if(cfg.mode==='free')scene='FREE CONVERSATION. You are a warm, curious Japanese friend / language partner. Pick everyday topics (or the knowledge, if given). Keep replies to 1–3 short sentences and end with a question that keeps the learner talking.';
+ else if(cfg.role==='staff')scene=`SERVICE-DESK ROLE PLAY: ${s.desc}. The LEARNER is the staff member. YOU play a realistic customer with a concrete need or problem (make up believable details; add mild pressure or a complication as it goes, but stay reasonable). Speak naturally as a customer. Judge the learner's keigo (敬語: 尊敬語/謙譲語/丁寧語), clarity and service manner.`;
+ else scene=`SERVICE-DESK ROLE PLAY: ${s.desc}. The LEARNER is the customer. YOU are the staff member and must speak in proper, natural service keigo (いらっしゃいませ, 〜でございます, 確認いたします…). Help the learner as real staff would, one step at a time.`;
+ let kn='';
+ if(k){kn=`\nKNOWLEDGE BASE (provided by the learner; treat as the ground truth for facts of this scene/topic):\n"""\n${k}\n"""\n`+
+  (cfg.mode==='desk'&&cfg.role==='customer'?'As staff, answer ONLY from this knowledge. If the answer is not in it, say you will check (確認いたします) — never invent facts.\n':
+   cfg.mode==='desk'?'As the customer, ask questions whose answers are in this knowledge, and in "knowledge_note" tell the learner whether their last answer was correct/complete according to it (quote the right fact).\n':
+   'Base the conversation on this knowledge; ask or explain things from it. Use "knowledge_note" to add a brief fact check when relevant.\n')}
+ const hist=msgs.filter(m=>m.r!=='sys').slice(-20).map(m=>(m.r==='ai'?'PARTNER: ':'LEARNER: ')+m.t).join('\n');
+ return `You are the engine of a Japanese SPEAKING-practice app. The learner talks through speech-to-text, so their text may contain small recognition errors, missing punctuation or homophone slips — be forgiving, but correct genuine grammar, word choice and politeness mistakes.
+
+LEARNER LEVEL: ${LEVEL[cfg.level]}.
+${scene}
+${kn}
+Stay in character at all times. Your "reply" is spoken aloud by a text-to-speech voice, so write it as natural spoken Japanese: no emoji, no markdown, no romaji, no parentheses.
+Explanations ("translation", "note", "knowledge_note") are written in ${cfg.lang}.
+
+${first?'The learner has not spoken yet. Open the scene in character with a short first line (greeting/opening). feedback fields must be empty.':'Reply to the learner\'s last line.'}
+
+CONVERSATION SO FAR:
+${hist||'(none)'}
+
+Return ONLY one JSON object, no code fences:
+{"reply":"your line in Japanese","reading":"the same line fully in hiragana","translation":"${cfg.lang} translation of your line","correction":"a more natural/correct version of the learner's LAST line, or empty string if it was already fine","note":"1–2 short sentences in ${cfg.lang} on what was wrong/better (keigo, grammar, word choice), or a short praise if fine, or empty on the first turn","knowledge_note":"fact-check vs the knowledge base in ${cfg.lang}, or empty","hints":["2–3 short Japanese phrases the learner could say next, suited to their level"]}`}
+
+async function callAI(prompt){
+ let res;
+ try{res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':cfg.key.trim(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+  body:JSON.stringify({model:cfg.model,max_tokens:1024,messages:[{role:'user',content:prompt}]})})}catch(e){throw{code:'net'}}
+ if(!res.ok){let m='';try{m=(await res.json()).error.message}catch(e){}throw{code:res.status,message:m}}
+ const j=await res.json();const t=(j.content||[]).map(c=>c.text||'').join('');
+ const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw{code:'parse',message:'bad reply'};
+ return JSON.parse(t.slice(a,b+1))}
+async function turn(first){
+ if(!cfg.key){note('Add your Anthropic API key in ⚙ Settings first.');$('#shSet').classList.remove('hidden');return}
+ busy=true;renderLog();
+ try{
+  const r=await callAI(buildPrompt(first));
+  const o=Array.isArray(r)?r[0]:r;
+  const rep=String(o.reply||'').trim();if(!rep)throw{code:'empty'};
+  const lastMe=[...msgs].reverse().find(m=>m.r==='me');
+  if(!first&&lastMe){const c=String(o.correction||'').trim();
+   if(c&&c!==lastMe.t.trim()){lastMe.fix=c;lastMe.fixNote=String(o.note||'')}else{lastMe.ok=true;lastMe.fixNote=String(o.note||'')}}
+  msgs.push({r:'ai',t:rep,read:String(o.reading||''),tr:String(o.translation||''),kn:String(o.knowledge_note||'')});
+  hints=(Array.isArray(o.hints)?o.hints:[]).slice(0,3).map(String);
+  busy=false;renderLog();if(cfg.auto)speak(rep)
+ }catch(e){busy=false;
+  const c=e&&e.code;
+  note(c===401?'API key rejected — check it in ⚙ Settings.':c===429?'Rate limit or no credit — wait a moment / check your Anthropic billing.':c==='net'?'Network problem — check your connection.':'Something went wrong ('+(e&&e.message||c||'error')+'). Try again.');
+  if(!first){const i=msgs.length-2;}
+ }}
+paint();initTip();if(!cfg.key)$('#shSet').classList.remove('hidden');
+</script>
+</body>
+</html>
